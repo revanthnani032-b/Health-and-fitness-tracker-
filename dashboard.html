@@ -1,0 +1,285 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Health & Fitness Dashboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#4e73df,#1cc88a);
+display:flex;
+height:100vh;
+}
+
+.sidebar{
+width:230px;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+padding:25px;
+color:white;
+box-shadow:0 8px 30px rgba(0,0,0,0.2);
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+padding:0;
+}
+
+.sidebar li{
+margin:20px 0;
+}
+
+.sidebar a{
+text-decoration:none;
+color:white;
+font-size:17px;
+display:block;
+}
+
+.sidebar a:hover{
+color:#ffd43b;
+}
+
+.main{
+flex:1;
+padding:40px;
+color:white;
+overflow:auto;
+}
+
+.dashboard-cards{
+display:flex;
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+flex:1;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:15px;
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:8px;
+background:#f6c23e;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#dda20a;
+}
+
+.progress-container{
+background:rgba(255,255,255,0.3);
+height:20px;
+border-radius:10px;
+margin-top:6px;
+}
+
+.progress-bar{
+height:100%;
+border-radius:10px;
+text-align:right;
+padding-right:5px;
+color:white;
+font-size:12px;
+}
+
+.good{background:#00e676;}
+.average{background:#ffca28;}
+.bad{background:#ff5252;}
+
+</style>
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="sidebar">
+
+<h2>💪 Health Tracker</h2>
+
+<ul>
+
+<li><a href="#" onclick="showModule('home')">🏠 Home</a></li>
+
+<li><a href="#" onclick="showModule('health')">❤️ Check Health</a></li>
+
+<li><a href="#" onclick="showModule('fitness')">🏃 Fitness</a></li>
+
+<li><a href="#" onclick="showModule('progress')">📈 Progress</a></li>
+
+<li><a href="#" onclick="logout()">🚪 Logout</a></li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div id="homeModule">
+
+<h1>Welcome, <span id="userName"></span> 👋</h1>
+
+<p>Track your health, fitness and daily improvement.</p>
+
+<div class="dashboard-cards">
+
+<div class="card">
+<h3>❤️ Health</h3>
+
+<p>Enter daily health information like steps, sleep and water.</p>
+</div>
+
+<div class="card">
+<h3>🏃 Fitness</h3>
+<p>Know how fit you are based on today's data.</p>
+</div>
+
+<div class="card">
+<h3>📈 Progress</h3>
+<p>Compare your health progress day by day.</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div id="healthModule" style="display:none;">
+
+<h2>❤️ Enter Today's Health Data</h2>
+
+<form id="healthForm">
+
+<input type="number" id="steps" placeholder="🚶 Steps Walked Today" required>
+
+<input type="number" id="water" placeholder="💧 Water Intake (Litres)" required>
+
+<input type="number" id="sleep" placeholder="😴 Sleep Hours" required>
+
+<button type="submit">Submit Data</button>
+
+</form>
+
+<br>
+
+<div id="healthResult"></div>
+
+</div>
+
+<div id="fitnessModule" style="display:none;">
+
+<h2>🏃 Your Fitness Status</h2>
+
+<div id="fitnessResult">
+
+<p>Enter your health data to see fitness score.</p>
+
+</div>
+
+</div>
+
+<div id="progressModule" style="display:none;">
+
+<h2>📈 Your Progress</h2>
+
+<div id="progressResult">
+
+<p>No progress data yet.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h2 id="greeting"></h2>
+      <p>Your health overview for today</p>
+    </div>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="actions">
+    <button onclick="goToLog()">+ Log Activity</button>
+    <button onclick="goToProgress()">View Progress</button>
+  </div>
+
+  <!-- Cards -->
+  <div class="cards">
+    <div class="card">
+      <h4>Heart Rate</h4>
+      <p>72 bpm</p>
+    </div>
+
+    <div class="card">
+      <h4>Sleep</h4>
+      <p>7.4 hrs</p>
+    </div>
+
+    <div class="card">
+      <h4>Hydration</h4>
+      <p id="water">0 L</p>
+    </div>
+
+    <div class="card">
+      <h4>Calories</h4>
+      <p id="calories">0 kcal</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
